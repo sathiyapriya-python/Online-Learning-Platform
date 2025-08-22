@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <style>
+     body { font-family: Arial, sans-serif; margin:20px; background:#f9f9f9; }
+    .course-container { max-width:800px; margin:auto; background:#fff; padding:20px; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,0.1); }
+    h2 { margin-top:0; }
+    video { width:100%; border-radius:12px; margin:15px 0; }
+    #progress { margin:10px 0; font-weight:bold; }
+    .btn { padding:10px 15px; border:none; border-radius:8px; cursor:pointer; font-size:16px; }
+    .cart-btn { background:#2196F3; color:white; }
+    .back-btn { background:#555; color:white; margin-right:10px; }
+    </style>
+</head>
+<body>
+  <video id="videoPlayer" controls width="400" height="250"></video>
+<h2 id="courseTitle"></h2>
+<p id="courseInstructor"></p>
+<div id="progressText"></div>
+    
+   <script>
+   const course = JSON.parse(localStorage.getItem("selectedCourse"));
+
+  if (course) {
+    document.getElementById("courseTitle").textContent = course.title;
+    document.getElementById("courseInstructor").textContent = "By " + course.instructor;
+
+    const video = document.getElementById("videoPlayer");
+    video.src = course.video;
+
+    // Track progress
+    video.addEventListener("timeupdate", () => {
+      const percent = (video.currentTime / video.duration) * 100;
+      document.getElementById("progressText").textContent = "Progress: " + percent.toFixed(0) + "%";
+    });
+  } else {
+    document.body.innerHTML = "<p>No course selected!</p>";
+  }
+   </script>
+</body>
+</html>

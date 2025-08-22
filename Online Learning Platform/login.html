@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .formcontrol{
+    
+        
+        background: #f4f4f4;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    
+}
+ .container {
+        background: white;
+        padding: 20px;
+        width: 300px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+        text-align: center;
+    }
+    form {
+        display: none;
+        flex-direction: column;
+        gap: 10px;
+    }
+    form.active {
+        display: flex;
+    }
+    input {
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+    button {
+        background: #007bff;
+        color: white;
+        border: none;
+        padding: 8px;
+        cursor: pointer;
+        border-radius: 4px;
+    }
+    button:hover {
+        background: #0056b3;
+    }
+    .toggle {
+        text-align: center;
+        margin-top: 10px;
+        font-size: 14px;
+        cursor: pointer;
+        color: #007bff;
+    }
+    .error {
+        color: red;
+        font-size: 12px;
+    }
+    </style>
+</head>
+<body>
+     <header>
+    <div class="logo">LearnHub</div>
+    <input type="text" id="searchBar" placeholder="Search courses...">
+    <select id="categoryFilter">
+      <option value="all">All Categories</option>
+      <option value="Tech">Tech</option>
+      <option value="Design">Design</option>
+    </select>
+    <select id="levelFilter">
+      <option value="all">All Levels</option>
+      <option value="Beginner">Beginner</option>
+      <option value="Intermediate">Intermediate</option>
+    </select>
+    <select id="priceFilter">
+      <option value="all">All</option>
+      <option value="Free">Free</option>
+      <option value="Paid">Paid</option>
+    </select>
+    <button id="toggleBtn">🌙 Dark Mode</button>
+    <button ><a href="login.html">Login/Register</a></button>
+    <button>Cart</button>
+  </header>
+  <div class="formcontrol">
+<div class="container">
+    <div class="form-box">
+        <h2 id="formTitle">Login</h2>
+        
+         <form id="loginForm" class="form active">
+            <input type="text" id="loginUsername" placeholder="Username">
+            <div class="error" id="loginUsernameError"></div>
+            <input type="password" id="loginPassword" placeholder="Password">
+            <div class="error" id="loginPasswordError"></div>
+            <button type="submit" onclick="login()">Login</button>
+            <p>Don't have an account? <a href="#" id="showRegister">Register</a></p>
+        </form>
+
+        <!-- Register Form -->
+        <form id="registerForm" class="form">
+            <input type="text" id="registerUsername" placeholder="Username">
+            <div class="error" id="registerUsernameError"></div>
+            <input type="email" id="registerEmail" placeholder="Email">
+            <div class="error" id="registerEmailError"></div>
+            <input type="password" id="registerPassword" placeholder="Password">
+            <div class="error" id="registerPasswordError"></div>
+            <button type="submit">Register</button>
+            <p>Already have an account? <a href="#" id="showLogin">Login</a></p>
+        </form>
+    </div>
+</div>
+</div>
+<script src="js/script1.js"></script>
+</body>
+</html>
